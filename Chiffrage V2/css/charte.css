@@ -132,4 +132,13 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 :root[data-theme="dark"] .demandes-table th, :root[data-theme="dark"] .demandes-table tfoot td { background: var(--surface-soft); }
 :root[data-theme="dark"] .total-value { background: linear-gradient(90deg, #5CD3FF 0%, #9AA0FF 100%); -webkit-background-clip: text; background-clip: text; }
 :root[data-theme="dark"] .jira-link { background: transparent; }
-:root[data-theme="dark"] body::before { background: #1D1951; }
+:root[data-theme="dark"] body::before { background: #131137; }
+
+/* Thème sombre : éléments actifs et actions principales en marine (plus de bleu vif) */
+:root[data-theme="dark"] .btn-nav.active { border-color: #4A4590; }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-icon-primary { background: var(--marine); border-color: #4A4590; color: #fff; }
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .btn-icon-primary:hover { background: #302B6C; border-color: var(--cyan); color: #fff; }
+:root[data-theme="dark"] .xl-etiquette { border: 1px solid #4A4590; }
+:root[data-theme="dark"] .btn-action:hover, :root[data-theme="dark"] .btn-nav:hover { background: rgba(255,255,255,.04); }

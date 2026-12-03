@@ -66,28 +66,28 @@
   --status-abandoned: #9B99B8;
 }
 
-/* ── Thème sombre : le thème « Marine » de la charte (couverture, transitions) étendu à l'outil ──
-   Fond marine profond, panneaux marine, cyan en accent (6,6:1 sur marine). Les bords #3D3880 et
-   les textes d'état sont des dérivés du marine et de la palette, hors charte stricte. */
+/* ── Thème sombre : marine de la charte, assombri et désaturé (encre #0F0D2D en fond, marine profond
+   #181542 en panneaux) pour rester sobre. Le marine #241F63 porte les éléments actifs, le cyan ne sert
+   qu'aux accents. Bords et textes d'état : dérivés du marine et de la palette, hors charte stricte. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #181542;
-  --surface: #241F63;
-  --surface-soft: #1D1951;
-  --line: #3D3880;
-  --field-bg: #181542;
-  --text: #FFFFFF;
-  --text-body: #FFFFFF;
-  --text-mid: #E4E3F2;
-  --text-dim: #A9A6D0;
+  --page: #0F0D2D;
+  --surface: #181542;
+  --surface-soft: #131137;
+  --line: #2C2A5C;
+  --field-bg: #0F0D2D;
+  --text: #F4F4FA;
+  --text-body: #E6E5F2;
+  --text-mid: #D9D8EA;
+  --text-dim: #9E9CC4;
   --accent: var(--cyan);
   --accent-dim: #5CD3FF;
-  --accent-glow: rgba(14, 188, 255, 0.14);
-  --nav-active-bg: var(--bleu);
-  --etiquette-bg: var(--bleu);
+  --accent-glow: rgba(14, 188, 255, 0.10);
+  --nav-active-bg: var(--marine);
+  --etiquette-bg: var(--marine);
   --success-text: #7FEDB3;
   --warn-text: #FEAC5B;
   --danger-text: #FF8A91;
-  --status-abandoned: #7B79A8;
-  --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.4);
+  --status-abandoned: #6F6D9C;
+  --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
