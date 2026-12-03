@@ -33,10 +33,10 @@
         <div class="bloc-head">
           <input type="text" class="card-input bloc-name" id="${blocId('bloc-nom', k)}" value="${escapeHtml(defaultBlocName(i))}" placeholder="Nom du lot" oninput="update()">
           <span class="card-spacer"></span>
-          <button type="button" class="bloc-tool" onclick="moveBloc(${k}, -1)" title="Monter ce lot"${i === 0 ? ' disabled' : ''}>↑</button>
-          <button type="button" class="bloc-tool" onclick="moveBloc(${k}, 1)" title="Descendre ce lot"${i === blocKeys.length - 1 ? ' disabled' : ''}>↓</button>
-          <button type="button" class="bloc-tool" onclick="duplicateBloc(${k})" title="Dupliquer ce lot">⧉</button>
-          <button type="button" class="bloc-remove" onclick="removeBloc(${k})" title="Supprimer ce lot">Supprimer</button>
+          <button type="button" class="bloc-tool" onclick="moveBloc(${k}, -1)" title="Monter ce lot"${i === 0 ? ' disabled' : ''}>${ic('monter')}</button>
+          <button type="button" class="bloc-tool" onclick="moveBloc(${k}, 1)" title="Descendre ce lot"${i === blocKeys.length - 1 ? ' disabled' : ''}>${ic('descendre')}</button>
+          <button type="button" class="bloc-tool" onclick="duplicateBloc(${k})" title="Dupliquer ce lot">${ic('dupliquer')}</button>
+          <button type="button" class="bloc-remove" onclick="removeBloc(${k})" title="Supprimer ce lot">${ic('supprimer')}</button>
         </div>` : '';
       return `
       <div class="bloc${multi ? '' : ' bloc-single'}">
@@ -78,8 +78,8 @@
       <div class="blocs-zone">
         ${blocs}
         <div class="bloc-actions">
-          <button type="button" class="btn-action" onclick="addBloc()">+ Ajouter un lot</button>
-          ${multi ? '' : '<button type="button" class="btn-action" onclick="duplicateBloc(1)" title="Créer un 2e lot avec le même contenu">⧉ Dupliquer le lot</button>'}
+          <button type="button" class="btn-action" onclick="addBloc()">${ic('ajouter')}<span class="lbl">Ajouter un lot</span></button>
+          ${multi ? '' : '<button type="button" class="btn-action" onclick="duplicateBloc(1)" title="Créer un 2e lot avec le même contenu">' + ic('dupliquer') + '<span class="lbl">Dupliquer le lot</span></button>'}
         </div>
       </div>`;
   }

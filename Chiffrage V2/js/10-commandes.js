@@ -33,9 +33,9 @@
       <tr ondblclick="if (!event.target.closest('.demande-actions') && !event.target.closest('.jira-cell') && !event.target.closest('.statut-cell')) openDemande('${d.id}')">
         ${demandeCoreCells(d)}
         <td class="demande-actions"><div class="demande-actions-row">
-          <button class="btn-icon" onclick="quickStatutChange('${d.id}','Validé')" title="Marquer validé">Validé</button>
-          <button class="btn-icon btn-icon-danger" onclick="quickStatutChange('${d.id}','Refus')" title="Marquer refusé">Refus</button>
-          <button class="btn-icon" onclick="quickStatutChange('${d.id}','Abandonné')" title="Marquer abandonné">Abandon</button>
+          <button class="btn-icon" onclick="quickStatutChange('${d.id}','Validé')" title="Marquer validé">${ic('valider')}Validé</button>
+          <button class="btn-icon btn-icon-danger" onclick="quickStatutChange('${d.id}','Refus')" title="Marquer refusé">${ic('refuser')}Refus</button>
+          <button class="btn-icon" onclick="quickStatutChange('${d.id}','Abandonné')" title="Marquer abandonné">${ic('abandonner')}Abandon</button>
         </div></td>
       </tr>`).join('');
   }

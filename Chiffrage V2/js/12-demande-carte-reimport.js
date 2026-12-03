@@ -189,8 +189,8 @@
     ].join('\n');
     const btn = document.getElementById('btn-copy-ai');
     navigator.clipboard.writeText(text).then(() => {
-      btn.textContent = 'Copié !';
-      setTimeout(() => { btn.textContent = 'Copier pour l’IA'; }, 2000);
+      setLabel(btn, 'Copié !');
+      setTimeout(() => { setLabel(btn, 'Copier pour l’IA'); }, 2000);
     }).catch(() => showToast('Copie impossible dans le presse-papiers.', 'error'));
   }
 

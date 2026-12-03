@@ -242,9 +242,9 @@
         <tr class="${filterStatuts.has(d.statut) ? '' : 'row-kept'}" ondblclick="if (!event.target.closest('.demande-actions') && !event.target.closest('.jira-cell') && !event.target.closest('.statut-cell')) openDemande('${d.id}')">
           ${demandeCoreCells(d)}
           <td class="demande-actions"><div class="demande-actions-row">
-            <button class="btn-icon" onclick="openDemande('${d.id}')" title="Ouvrir">Ouvrir</button>
-            <button class="btn-icon" onclick="duplicateDemande('${d.id}')" title="Dupliquer ce chiffrage">Dupliquer</button>
-            <button class="btn-icon btn-icon-danger" onclick="deleteDemande('${d.id}')" title="Supprimer">Supprimer</button>
+            <button class="btn-icon" onclick="openDemande('${d.id}')" title="Ouvrir">${ic('ouvrir')}Ouvrir</button>
+            <button class="btn-icon" onclick="duplicateDemande('${d.id}')" title="Dupliquer ce chiffrage">${ic('dupliquer')}Dupliquer</button>
+            <button class="btn-icon btn-icon-danger" onclick="deleteDemande('${d.id}')" title="Supprimer">${ic('supprimer')}Supprimer</button>
           </div></td>
         </tr>`;
     }).join('');

@@ -12,14 +12,18 @@ css/suivi.css         onglet Demandes : tableau, filtres, carte de demande
 css/commandes.css     onglet Commandes, bandeau de demande, badges de statut
 css/calculateur.css   calculateur, aperçu du mail, pied de page
 css/charte.css        habillage Xelians (surcharges)
+js/00-icones.js       jeu d'icônes SVG + thème clair/sombre (voir CHARTE-ICONES.md)
 js/01…14-*.js         code de l'application, dans l'ordre de chargement
+icones.html           galerie des icônes
+CHARTE-ICONES.md      règles de dessin et d'ajout d'icônes
 assets/fonts/         Mulish (variable)
 assets/logos/         logo Xelians à déposer (voir le README du dossier)
 ```
 
 ## À savoir
 - Les scripts sont des scripts classiques (pas de modules ES) : l'ordre `01` → `14` compte, et ça fonctionne en double-clic (`file://`).
-- La charte interdit les émoji : les icônes émoji de la V1 sont remplacées par du texte (« Ouvrir », « Dupliquer », repères « IA » et « Com. »). Aucun jeu d'icônes n'est fourni par la charte.
+- La charte interdit les émoji : ils sont remplacés par un jeu d'icônes SVG maison (`CHARTE-ICONES.md`) et par les repères « IA » et « Com. ».
+- **Thème sombre** : bouton lune / soleil en haut à droite, choix mémorisé sur le poste (par défaut, celui du système). Pour le logo, déposer aussi `assets/logos/logo-xelians-blanc.png`.
 - Les couleurs de statut viennent de la palette secondaire ; le texte des badges reste marine pour la lisibilité.
 - Le mail copié dans Outlook garde Arial et fond blanc, avec le bleu de la charte `#1464FF`.
 - Le même lien Jira réglable (Paramétrage) et les mêmes clés `localStorage` que la V1 : les données locales du navigateur sont reprises.

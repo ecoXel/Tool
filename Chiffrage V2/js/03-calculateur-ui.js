@@ -154,7 +154,7 @@
     ['btn-mail-toggle', 'btn-mail-toggle-bottom'].forEach(id => {
       const btn = document.getElementById(id);
       if (!btn) return;
-      btn.textContent = showing ? "Masquer l'aperçu" : "Afficher l'aperçu";
+      setLabel(btn, showing ? "Masquer l'aperçu" : "Afficher l'aperçu");
       btn.classList.toggle('active-toggle', showing);
     });
   }

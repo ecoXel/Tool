@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icônes Xelians outils</title>
+<script>try{var th=localStorage.getItem("chiffrage-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/charte.css">
+<style>
+  body { padding: 32px 20px 60px; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 6px; color: var(--text); }
+  p { color: var(--text-dim); font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .carte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 8px 10px; text-align: center; cursor: pointer; color: var(--text-mid); }
+  .carte:hover { border-color: var(--accent); }
+  .carte .ic { width: 32px; height: 32px; display: block; margin: 0 auto 10px; }
+  .carte code { font-size: 12px; color: var(--text-dim); }
+  .tailles { display: flex; gap: 20px; align-items: center; margin: 0 0 24px; color: var(--text-mid); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button type="button" class="btn-theme" onclick="toggleTheme()" style="float:right" title="Thème clair / sombre"><span class="icon-moon"><i data-i="lune"></i></span><span class="icon-sun"><i data-i="soleil"></i></span></button>
+  <h1>Icônes « Xelians outils »</h1>
+  <p>Charte perso complémentaire à la charte Xelians, qui ne fournit pas d'icônes d'interface. Grille 24 × 24, trait 1,75, deux tons (trait = couleur du texte, accent = cyan). Cliquez sur une icône pour copier son nom. Pour en ajouter : une ligne dans <code>ICONES</code> de <code>js/00-icones.js</code>.</p>
+  <div class="tailles" id="tailles"></div>
+  <div class="grille" id="grille"></div>
+</div>
+<script src="js/00-icones.js"></script>
+<script>
+  const g = document.getElementById('grille');
+  Object.keys(ICONES).forEach(n => {
+    const c = document.createElement('div'); c.className = 'carte'; c.title = 'Copier le nom';
+    c.innerHTML = ic(n) + '<code>' + n + '</code>';
+    c.onclick = () => navigator.clipboard && navigator.clipboard.writeText(n);
+    g.appendChild(c);
+  });
+  document.getElementById('tailles').innerHTML = [16, 20, 24, 32].map(s => ic('ouvrir', s) + '<span style="font-size:12px">' + s + ' px</span>').join('');
+  hydrateIcons();
+</script>
+</body>
+</html>

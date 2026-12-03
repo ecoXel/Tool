@@ -1,7 +1,7 @@
 /* Habillage Xelians : surcharges par-dessus les feuilles de composants.
    Charte : Mulish seule, casse de phrase, coins 8 px, pastilles arrondies, pas d'ombre forte, pas d'émoji. */
 
-body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; background: var(--surface); color: var(--text-body); position: relative; }
+body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; background: var(--page); color: var(--text-body); position: relative; }
 /* Grand hexagone de fond (forme signature de la charte), très discret */
 body::before {
   content: ''; position: fixed; z-index: -1; top: 0; left: 50%; width: min(1100px, 92vw); height: 100vh; transform: translateX(-50%);
@@ -13,28 +13,28 @@ input, select, textarea, button { font-family: var(--font-sans); }
 .brand-group { gap: 14px; }
 .brand-logo { height: 34px; width: auto; display: block; }
 .brand { font-size: 13px; }
-.xl-etiquette { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 16px; border-radius: var(--radius-pill); background: var(--marine); color: var(--on-brand); font-size: 13px; font-weight: 600; line-height: 1.2; }
+.xl-etiquette { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 16px; border-radius: var(--radius-pill); background: var(--etiquette-bg); color: var(--on-brand); font-size: 13px; font-weight: 600; line-height: 1.2; }
 
 /* ── Boutons ── */
-.btn-nav { border-radius: var(--radius-pill); color: var(--marine); font-size: 13px; font-weight: 600; padding: 8px 18px; }
-.btn-nav:hover { border-color: var(--bleu); color: var(--bleu); }
-.btn-nav.active { background: var(--marine); border-color: var(--marine); color: var(--on-brand); }
-.btn-action, .btn-reset { border-radius: var(--radius-sm); color: var(--marine); font-size: 12px; font-weight: 600; padding: 7px 12px; }
-.btn-action:hover, .btn-reset:hover { border-color: var(--bleu); color: var(--bleu); background: var(--accent-glow); }
+.btn-nav { border-radius: var(--radius-pill); color: var(--text-mid); font-size: 13px; font-weight: 600; padding: 8px 18px; }
+.btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+.btn-nav.active { background: var(--marine); border-color: var(--text-mid); color: var(--on-brand); }
+.btn-action, .btn-reset { border-radius: var(--radius-sm); color: var(--text-mid); font-size: 12px; font-weight: 600; padding: 7px 12px; }
+.btn-action:hover, .btn-reset:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
 .btn-action.active-toggle { background: var(--accent-glow); }
 .btn-primary { background: var(--bleu); border-color: var(--bleu); color: var(--on-brand); border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; padding: 9px 18px; }
 .btn-primary:hover { background: var(--bleu-royal); border-color: var(--bleu-royal); color: var(--on-brand); }
-.type-btn { border-radius: var(--radius-sm); color: var(--marine); }
-.type-btn.active { color: var(--bleu); }
-.btn-icon { width: auto; min-width: 28px; height: 28px; padding: 0 9px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; color: var(--marine); }
-.btn-icon-primary { font-size: 18px; padding: 0 10px; background: var(--bleu); border-color: var(--bleu); color: var(--on-brand); }
-.btn-icon-primary:hover { background: var(--bleu-royal); color: var(--on-brand); }
+.type-btn { border-radius: var(--radius-sm); color: var(--text-mid); }
+.type-btn.active { color: var(--accent); }
+.btn-icon { width: auto; min-width: 28px; height: 28px; padding: 0 9px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; color: var(--text-mid); }
+.btn-icon-primary { padding: 0 10px; background: var(--bleu); border-color: var(--bleu); color: var(--on-brand); }
+.btn-icon-primary:hover { background: var(--bleu-royal); border-color: var(--bleu-royal); color: var(--on-brand); }
 .btn-icon-danger:hover { border-color: var(--rouge); color: var(--danger-text); }
 .demande-actions-inner { grid-template-columns: repeat(2, auto); }
 .demande-actions-inner .btn-icon, .demande-actions-row .btn-icon { width: auto; height: 26px; font-size: 11px; }
 .bloc-tool, .bloc-remove { font-family: var(--font-sans); font-size: 12px; font-weight: 600; }
 .bloc-remove:hover { color: var(--danger-text); }
-.btn-top { color: var(--bleu); border-color: var(--bleu); box-shadow: var(--shadow-soft); }
+.btn-top { color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-soft); }
 
 /* ── Cartes, panneaux, champs ── */
 .main-panel, .param-section, .demande-card, .suivi-toolbar, .new-demande-form, .file-status-bar,
@@ -45,9 +45,9 @@ input, select, textarea, button { font-family: var(--font-sans); }
 input[type="text"], input[type="number"], select, textarea, .richtext-input, .qty-input, .search-input, .card-statut,
 .inline-cell-input, .statut-filter-toggle, .tbl-value, .rt-btn { border-radius: var(--radius-sm); }
 input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0 0 0 3px rgba(20, 100, 255, 0.15); }
-.tbl-value, input[type="number"].tbl-input-root, .qty-input { background: var(--surface); }
-.tbl-input-root.is-forced { border-color: var(--abricot); color: var(--marine); background: color-mix(in srgb, var(--abricot) 16%, white); }
-.reset-calc { color: var(--bleu); font-weight: 700; }
+.tbl-value, input[type="number"].tbl-input-root, .qty-input { background: var(--field-bg); }
+.tbl-input-root.is-forced { border-color: var(--abricot); color: var(--text-mid); background: color-mix(in srgb, var(--abricot) 16%, var(--surface)); }
+.reset-calc { color: var(--accent); font-weight: 700; }
 .statut-filter-menu, .toast { border-radius: var(--radius-sm); }
 
 /* ── Titres et libellés : casse de phrase, gras, sans mono ── */
@@ -55,15 +55,15 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 .param-title, .commandes-section-title { font-size: 17px; font-weight: 700; color: var(--text); }
 .param-help { font-size: 13px; }
 .bloc-label, .card-label, .total-row-label, .col-head, .demandes-table th, .demandes-table tfoot .foot-label { font-weight: 700; color: var(--text-dim); font-size: 11px; }
-.col-head { color: var(--marine); font-size: 12px; }
-.total-label { font-size: 13px; font-weight: 700; color: var(--marine); }
+.col-head { color: var(--text-mid); font-size: 12px; }
+.total-label { font-size: 13px; font-weight: 700; color: var(--text-mid); }
 .total-value { font-weight: 800; font-size: 26px; background: var(--degrade-marque); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.card-client { font-size: 18px; font-weight: 800; color: var(--bleu); }
+.card-client { font-size: 18px; font-weight: 800; color: var(--accent); }
 .type-badge, .jira-link, .demande-context-client { font-weight: 700; }
 .demandes-table tfoot .foot-label { font-size: 11px; }
 
 /* ── Statuts : pastille de la palette + texte marine, fond teinté ── */
-.statut-badge { color: var(--marine); font-family: var(--font-sans); font-size: 11px; font-weight: 700; border-radius: var(--radius-pill); padding: 4px 11px; background: color-mix(in srgb, var(--dot) 18%, white); }
+.statut-badge { color: var(--text); font-family: var(--font-sans); font-size: 11px; font-weight: 700; border-radius: var(--radius-pill); padding: 4px 11px; background: color-mix(in srgb, var(--dot) 18%, var(--surface)); }
 .statut-badge.s-new { --dot: var(--status-new); }
 .statut-badge.s-waiting { --dot: var(--status-waiting); }
 .statut-badge.s-progress { --dot: var(--status-progress); }
@@ -72,10 +72,10 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 .statut-badge.s-abandoned { --dot: var(--status-abandoned); }
 
 /* ── Repères « IA » et « Com. » (remplacent les émoji) ── */
-.ia-flag, .comment-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--accent-glow); color: var(--bleu); font-size: 10px; font-weight: 700; cursor: help; opacity: 1; }
-.comment-flag { background: color-mix(in srgb, var(--marine) 8%, white); color: var(--marine); }
-.sync-badge.sync-ok { background: color-mix(in srgb, var(--menthe) 30%, white); color: var(--success-text); }
-.sync-badge.sync-pending { background: color-mix(in srgb, var(--abricot) 28%, white); color: var(--warn-text); }
+.ia-flag, .comment-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--accent-glow); color: var(--accent); font-size: 10px; font-weight: 700; cursor: help; opacity: 1; }
+.comment-flag { background: color-mix(in srgb, var(--marine) 8%, var(--surface)); color: var(--text-mid); }
+.sync-badge.sync-ok { background: color-mix(in srgb, var(--menthe) 30%, var(--surface)); color: var(--success-text); }
+.sync-badge.sync-pending { background: color-mix(in srgb, var(--abricot) 28%, var(--surface)); color: var(--warn-text); }
 
 /* ── Tableaux ── */
 .demandes-table { border-radius: var(--radius-sm); }
@@ -89,3 +89,47 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 
 /* ── Largeur : les actions en toutes lettres (Ouvrir, Dupliquer…) demandent un peu plus de place qu'en V1 ── */
 .container, footer.rappel-footer { max-width: 1120px; }
+
+/* ── Icônes SVG : trait = couleur du texte, accent = cyan de la charte ── */
+.ic { width: 1.25em; height: 1.25em; flex-shrink: 0; vertical-align: -0.28em; --icon-accent: var(--cyan); }
+.ic .a { stroke: var(--icon-accent); }
+:root:not([data-theme="dark"]) .ic .a { --icon-accent: #0AA5E6; } /* cyan un peu appuyé sur fond clair, pour rester visible */
+.btn-nav, .btn-action, .btn-icon, .btn-primary, .bloc-tool, .bloc-remove, .card-label, .notes-internes-block summary { display: inline-flex; align-items: center; gap: 7px; }
+.btn-nav .ic { width: 17px; height: 17px; }
+.btn-action .ic, .btn-icon .ic, .btn-primary .ic { width: 16px; height: 16px; }
+.btn-icon-primary .ic { width: 18px; height: 18px; stroke: currentColor; }
+.btn-icon-primary .ic .a, .btn-nav.active .ic .a { stroke: currentColor; }
+.btn-top .ic { width: 20px; height: 20px; vertical-align: middle; }
+.btn-top { display: flex; align-items: center; justify-content: center; }
+.bloc-tool .ic, .bloc-remove .ic { width: 17px; height: 17px; }
+.bloc-tool, .bloc-remove { padding: 4px 6px; }
+.card-jira-link { display: inline-flex; }
+.card-jira-link .ic { width: 16px; height: 16px; }
+.notes-internes-block summary::before { content: none; }
+.notes-internes-block summary .ic { width: 15px; height: 15px; }
+.btn-icon-danger .ic .a { stroke: currentColor; }
+
+/* ── Titre : curseur clignotant façon terminal (retour de la V1), aux couleurs de la charte ── */
+.brand { display: flex; align-items: center; }
+.brand-cursor { display: inline-block; width: 8px; height: 16px; margin-left: 7px; background: var(--cyan); animation: brand-blink 1.1s steps(1) infinite; }
+@keyframes brand-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .brand-cursor { animation: none; } }
+
+/* ── Logo : version couleur en clair, version blanche en sombre ── */
+.brand-logo.logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-dark { display: block; }
+
+/* ── Bouton de thème ── */
+.btn-theme { background: transparent; border: 1px solid var(--line); color: var(--text-mid); width: 34px; height: 34px; border-radius: var(--radius-pill); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: all 0.15s; }
+.btn-theme:hover { border-color: var(--accent); color: var(--accent); }
+.btn-theme .ic { width: 18px; height: 18px; }
+.btn-theme .icon-sun { display: none; }
+:root[data-theme="dark"] .btn-theme .icon-sun { display: inline; }
+:root[data-theme="dark"] .btn-theme .icon-moon { display: none; }
+
+/* ── Ajustements du thème sombre ── */
+:root[data-theme="dark"] .demandes-table th, :root[data-theme="dark"] .demandes-table tfoot td { background: var(--surface-soft); }
+:root[data-theme="dark"] .total-value { background: linear-gradient(90deg, #5CD3FF 0%, #9AA0FF 100%); -webkit-background-clip: text; background-clip: text; }
+:root[data-theme="dark"] .jira-link { background: transparent; }
+:root[data-theme="dark"] body::before { background: #1D1951; }

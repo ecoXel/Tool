@@ -221,14 +221,14 @@
     const item = new ClipboardItem({ 'text/html': blob, 'text/plain': new Blob([tmp.innerText], { type: 'text/plain' }) });
     navigator.clipboard.write([item]).then(() => {
       const btn = document.getElementById('btn-copy');
-      btn.textContent = 'Copié !';
+      setLabel(btn, 'Copié !');
       btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = 'Copier mail'; btn.classList.remove('copied'); }, 2000);
+      setTimeout(() => { setLabel(btn, 'Copier mail'); btn.classList.remove('copied'); }, 2000);
     }).catch(() => {
       navigator.clipboard.writeText(tmp.innerText).then(() => {
         const btn = document.getElementById('btn-copy');
-        btn.textContent = 'Copié (texte)';
-        setTimeout(() => { btn.textContent = 'Copier mail'; }, 2000);
+        setLabel(btn, 'Copié (texte)');
+        setTimeout(() => { setLabel(btn, 'Copier mail'); }, 2000);
       });
     });
   }
@@ -265,7 +265,7 @@
     publishIfConnected();
     const html = table.outerHTML;
     const btn = document.getElementById('btn-copy-table');
-    const done = (label) => { btn.textContent = label; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copier tableau'; btn.classList.remove('copied'); }, 2000); };
+    const done = (label) => { setLabel(btn, label); btn.classList.add('copied'); setTimeout(() => { setLabel(btn, 'Copier tableau'); btn.classList.remove('copied'); }, 2000); };
     const item = new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([table.innerText], { type: 'text/plain' }) });
     navigator.clipboard.write([item]).then(() => done('Copié !'))
       .catch(() => navigator.clipboard.writeText(table.innerText).then(() => done('Copié (texte)')));
@@ -297,16 +297,16 @@
     const item = new ClipboardItem({ 'text/html': blob });
     navigator.clipboard.write([item]).then(() => {
       const btn = document.getElementById('btn-copy-jira');
-      btn.textContent = 'Copié !';
+      setLabel(btn, 'Copié !');
       btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = 'Copier pour Jira'; btn.classList.remove('copied'); }, 2000);
+      setTimeout(() => { setLabel(btn, 'Copier pour Jira'); btn.classList.remove('copied'); }, 2000);
     }).catch(() => {
       const tmp = document.createElement('div');
       tmp.innerHTML = html;
       navigator.clipboard.writeText(tmp.innerText).then(() => {
         const btn = document.getElementById('btn-copy-jira');
-        btn.textContent = 'Copié (texte)';
-        setTimeout(() => { btn.textContent = 'Copier pour Jira'; }, 2000);
+        setLabel(btn, 'Copié (texte)');
+        setTimeout(() => { setLabel(btn, 'Copier pour Jira'); }, 2000);
       });
     });
   }

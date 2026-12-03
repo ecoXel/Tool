@@ -40,6 +40,10 @@
   --shadow-soft: 0 2px 14px rgba(36, 31, 99, 0.08);
 
   /* ── Alias utilisés par l'application (hérités de la V1) ── */
+  --page: #FFFFFF;                    /* fond de la page */
+  --field-bg: #FFFFFF;                /* fond des champs de saisie */
+  --nav-active-bg: var(--marine);
+  --etiquette-bg: var(--marine);
   --bg: var(--surface-soft);
   --border: var(--line);
   --accent: var(--bleu);              /* le cyan ne sert jamais au texte courant sur blanc (2,2:1) */
@@ -60,4 +64,30 @@
   --status-done: var(--menthe);
   --status-closed: var(--rouge);
   --status-abandoned: #9B99B8;
+}
+
+/* ── Thème sombre : le thème « Marine » de la charte (couverture, transitions) étendu à l'outil ──
+   Fond marine profond, panneaux marine, cyan en accent (6,6:1 sur marine). Les bords #3D3880 et
+   les textes d'état sont des dérivés du marine et de la palette, hors charte stricte. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #181542;
+  --surface: #241F63;
+  --surface-soft: #1D1951;
+  --line: #3D3880;
+  --field-bg: #181542;
+  --text: #FFFFFF;
+  --text-body: #FFFFFF;
+  --text-mid: #E4E3F2;
+  --text-dim: #A9A6D0;
+  --accent: var(--cyan);
+  --accent-dim: #5CD3FF;
+  --accent-glow: rgba(14, 188, 255, 0.14);
+  --nav-active-bg: var(--bleu);
+  --etiquette-bg: var(--bleu);
+  --success-text: #7FEDB3;
+  --warn-text: #FEAC5B;
+  --danger-text: #FF8A91;
+  --status-abandoned: #7B79A8;
+  --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.4);
 }

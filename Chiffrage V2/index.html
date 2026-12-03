@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chiffrage DocuWare</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241F63'/%3E%3Ctext x='19' y='46' font-family='Arial' font-size='38' font-weight='700' fill='%23fff'%3EC%3C/text%3E%3Crect x='42' y='30' width='11' height='16' fill='%230EBCFF'/%3E%3C/svg%3E">
+<script>try{var th=localStorage.getItem("chiffrage-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/suivi.css">
@@ -14,22 +15,24 @@
 </head>
 <body>
 <div id="toast-zone" class="toast-zone"></div>
-<button type="button" id="btn-top" class="btn-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Remonter en haut de la page">↑</button>
+<button type="button" id="btn-top" class="btn-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Remonter en haut de la page"><i data-i="monter"></i></button>
 
 <div class="container">
 
   <div class="top-bar">
     <div class="brand-group">
-      <img class="brand-logo" src="assets/logos/logo-xelians-couleur.png" alt="Xelians" onerror="this.remove()">
-      <h1 class="brand"><span class="xl-etiquette brand-etiquette">Chiffrage DocuWare</span></h1>
+      <img class="brand-logo logo-light" src="assets/logos/logo-xelians-couleur.png" alt="Xelians" onerror="this.remove()">
+      <img class="brand-logo logo-dark" src="assets/logos/logo-xelians-blanc.png" alt="Xelians" onerror="this.remove()">
+      <h1 class="brand"><span class="xl-etiquette brand-etiquette">Chiffrage DocuWare</span><span class="brand-cursor"></span></h1>
       <span class="sync-badge" id="sync-badge" onclick="syncBadgeClick()" title=""></span>
     </div>
     <div class="top-bar-actions">
-      <button class="btn-nav" id="nav-suivi" onclick="showView('suivi')">Demandes</button>
-      <button class="btn-nav" id="nav-commandes" onclick="showView('commandes')">Commandes</button>
-      <button class="btn-nav" id="nav-preconf" onclick="openBlankCalculator('preconf')" title="Calculateur vierge, sans demande ni enregistrement">Préconf</button>
-      <button class="btn-nav" id="nav-normal" onclick="openBlankCalculator('normal')" title="Calculateur vierge, sans demande ni enregistrement">Projet</button>
-      <button class="btn-nav" id="nav-param" onclick="showView('param')">Paramétrage</button>
+      <button type="button" class="btn-theme" id="btn-theme" onclick="toggleTheme()" title="Basculer thème clair / sombre"><span class="icon-moon"><i data-i="lune"></i></span><span class="icon-sun"><i data-i="soleil"></i></span></button>
+      <button class="btn-nav" id="nav-suivi" onclick="showView('suivi')"><i data-i="demandes"></i><span class="lbl">Demandes</span></button>
+      <button class="btn-nav" id="nav-commandes" onclick="showView('commandes')"><i data-i="commandes"></i><span class="lbl">Commandes</span></button>
+      <button class="btn-nav" id="nav-preconf" onclick="openBlankCalculator('preconf')" title="Calculateur vierge, sans demande ni enregistrement"><i data-i="calculateur"></i><span class="lbl">Préconf</span></button>
+      <button class="btn-nav" id="nav-normal" onclick="openBlankCalculator('normal')" title="Calculateur vierge, sans demande ni enregistrement"><i data-i="calculateur"></i><span class="lbl">Projet</span></button>
+      <button class="btn-nav" id="nav-param" onclick="showView('param')"><i data-i="parametrage"></i><span class="lbl">Paramétrage</span></button>
     </div>
   </div>
 
@@ -44,9 +47,9 @@
       </div>
       <span class="toolbar-spacer"></span>
       <button class="btn-action hidden" id="btn-import-ia" onclick="importInbox()"></button>
-      <button class="btn-icon hidden" id="btn-reload-quick" onclick="loadFromFileHandle()" title="Recharger depuis le fichier partagé (modifications des collègues)">⟳</button>
-      <button class="btn-icon" onclick="openAiImportForm()" title="Importer un pré-chiffrage Copilot (JSON)">Import IA</button>
-      <button class="btn-icon btn-icon-primary" onclick="openNewDemandeForm()" title="Nouvelle demande">+</button>
+      <button class="btn-icon hidden" id="btn-reload-quick" onclick="loadFromFileHandle()" title="Recharger depuis le fichier partagé (modifications des collègues)"><i data-i="recharger"></i></button>
+      <button class="btn-icon" onclick="openAiImportForm()" title="Importer un pré-chiffrage Copilot (JSON)"><i data-i="ia"></i><span class="lbl">Import IA</span></button>
+      <button class="btn-icon btn-icon-primary" onclick="openNewDemandeForm()" title="Nouvelle demande"><i data-i="ajouter"></i></button>
     </div>
 
     <div id="ai-import-form" class="new-demande-form hidden">
@@ -148,12 +151,12 @@
     <div class="file-status-bar">
         <span id="file-status-text"></span>
         <div class="file-status-actions">
-          <button class="btn-action" id="btn-connect-file" onclick="connectFile()">Choisir le dossier partagé…</button>
-          <button class="btn-action hidden" id="btn-reconnect-file" onclick="reconnectFile()">Reconnecter</button>
-          <button class="btn-action hidden" id="btn-reload-file" onclick="loadFromFileHandle()">Charger depuis le fichier</button>
-          <button class="btn-action hidden" id="btn-save-file" onclick="saveDemandes()">Enregistrer dans le fichier</button>
+          <button class="btn-action" id="btn-connect-file" onclick="connectFile()"><i data-i="dossier"></i><span class="lbl">Choisir le dossier partagé…</span></button>
+          <button class="btn-action hidden" id="btn-reconnect-file" onclick="reconnectFile()"><i data-i="verrou"></i><span class="lbl">Reconnecter</span></button>
+          <button class="btn-action hidden" id="btn-reload-file" onclick="loadFromFileHandle()"><i data-i="telecharger"></i><span class="lbl">Charger depuis le fichier</span></button>
+          <button class="btn-action hidden" id="btn-save-file" onclick="saveDemandes()"><i data-i="enregistrer"></i><span class="lbl">Enregistrer dans le fichier</span></button>
           <button class="btn-action hidden" id="btn-import-fallback" onclick="document.getElementById('csv-import-input').click()">Importer CSV…</button>
-          <button class="btn-action hidden" id="btn-export-fallback" onclick="downloadCsv()">⬇ Télécharger CSV</button>
+          <button class="btn-action hidden" id="btn-export-fallback" onclick="downloadCsv()"><i data-i="telecharger"></i><span class="lbl">Télécharger CSV</span></button>
           <input type="file" id="csv-import-input" accept=".csv" class="hidden" onchange="handleCsvImport(event)">
         </div>
       </div>
@@ -174,9 +177,9 @@
       <select id="ctx-statut" class="card-statut" onchange="onStatutChange()"></select>
       <span class="card-ia hidden" id="dc-ia">Pré-rempli par l’IA</span>
       <span class="card-spacer"></span>
-      <button class="btn-action" id="btn-copy-ai" onclick="copyForAi()" title="Copier le chiffrage actuel (JSON, notes, commentaire) pour le redonner à Copilot avec de nouvelles infos">Copier pour l’IA</button>
-      <button class="btn-action" onclick="openReimport()" title="Mettre à jour cette demande avec un nouveau JSON Copilot">Réimporter</button>
-      <button class="btn-action" onclick="duplicateDemande(currentDemandeId)" title="Créer une nouvelle demande à partir de ce chiffrage">Dupliquer</button>
+      <button class="btn-action" id="btn-copy-ai" onclick="copyForAi()" title="Copier le chiffrage actuel (JSON, notes, commentaire) pour le redonner à Copilot avec de nouvelles infos"><i data-i="copier"></i><span class="lbl">Copier pour l’IA</span></button>
+      <button class="btn-action" onclick="openReimport()" title="Mettre à jour cette demande avec un nouveau JSON Copilot"><i data-i="recharger"></i><span class="lbl">Réimporter</span></button>
+      <button class="btn-action" onclick="duplicateDemande(currentDemandeId)" title="Créer une nouvelle demande à partir de ce chiffrage"><i data-i="dupliquer"></i><span class="lbl">Dupliquer</span></button>
     </div>
     <div id="reimport-panel" class="reimport-panel hidden">
       <div class="card-label">Réimporter un JSON Copilot dans cette demande</div>
@@ -211,7 +214,7 @@
         <div class="card-label">Ticket Jira</div>
         <div class="card-jira">
           <input type="text" id="dc-jira" class="card-input" placeholder="À renseigner" onchange="onCardFieldChange('jira', this)">
-          <a id="dc-jira-link" class="card-jira-link hidden" target="_blank" rel="noopener" title="Ouvrir dans Jira">↗</a>
+          <a id="dc-jira-link" class="card-jira-link hidden" target="_blank" rel="noopener" title="Ouvrir dans Jira"><i data-i="ouvrir"></i></a>
         </div>
       </div>
     </div>
@@ -224,7 +227,7 @@
       <textarea id="dc-demande" class="card-input card-textarea" rows="2" placeholder="Demande initiale du client" oninput="autoGrow(this)" onchange="onCardFieldChange('demande', this)"></textarea>
     </div>
     <details id="notes-internes-block" class="notes-internes-block" ontoggle="onNotesInternesToggle()">
-      <summary class="card-label">Notes internes<span class="notes-internes-flag" id="notes-internes-flag"></span></summary>
+      <summary class="card-label"><i data-i="verrou"></i><span class="lbl">Notes internes</span><span class="notes-internes-flag" id="notes-internes-flag"></span></summary>
       <textarea id="notes-internes" class="card-input card-textarea" rows="2" placeholder="Hypothèses, justification du chiffrage, points de vigilance…" oninput="autoGrow(this); onNotesInternesInput()"></textarea>
     </details>
   </div>
@@ -245,7 +248,7 @@
         <span class="type-badge" id="type-badge"></span>
       </div>
       <div class="right-actions" id="right-actions" style="display:none">
-        <button class="btn-action" id="btn-mail-toggle" onclick="toggleMail()">Afficher l'aperçu</button>
+        <button class="btn-action" id="btn-mail-toggle" onclick="toggleMail()"><i data-i="apercu"></i><span class="lbl">Afficher l'aperçu</span></button>
       </div>
     </div>
 
@@ -285,7 +288,7 @@
       </div>
 
       <div class="mail-toggle-bottom">
-        <button class="btn-action" id="btn-mail-toggle-bottom" onclick="toggleMail(true)">Afficher l'aperçu</button>
+        <button class="btn-action" id="btn-mail-toggle-bottom" onclick="toggleMail(true)"><i data-i="apercu"></i><span class="lbl">Afficher l'aperçu</span></button>
       </div>
 
       <div id="mail-block" class="hidden">
@@ -293,10 +296,10 @@
         <div class="mail-preview">
           <div class="mail-preview-label">
             <span>Aperçu</span>
-            <button class="btn-action" id="btn-copy" onclick="copyMail()">Copier mail</button>
-            <button class="btn-action" id="btn-copy-jira" onclick="copyForJira()">Copier pour Jira</button>
-            <button class="btn-action" id="btn-copy-table" onclick="copyTable()">Copier tableau</button>
-            <button class="btn-action" onclick="printPreview()" title="Imprimer l'aperçu ou l'enregistrer en PDF">Imprimer / PDF</button>
+            <button class="btn-action" id="btn-copy" onclick="copyMail()"><i data-i="copier"></i><span class="lbl">Copier mail</span></button>
+            <button class="btn-action" id="btn-copy-jira" onclick="copyForJira()"><i data-i="copier"></i><span class="lbl">Copier pour Jira</span></button>
+            <button class="btn-action" id="btn-copy-table" onclick="copyTable()"><i data-i="copier"></i><span class="lbl">Copier tableau</span></button>
+            <button class="btn-action" onclick="printPreview()" title="Imprimer l'aperçu ou l'enregistrer en PDF"><i data-i="imprimer"></i><span class="lbl">Imprimer / PDF</span></button>
           </div>
           <div id="mail-render"></div>
         </div>
@@ -338,6 +341,7 @@
 
 </div>
 
+<script src="js/00-icones.js"></script>
 <script src="js/01-etat.js"></script>
 <script src="js/02-richtext.js"></script>
 <script src="js/03-calculateur-ui.js"></script>
@@ -352,5 +356,6 @@
 <script src="js/12-demande-carte-reimport.js"></script>
 <script src="js/13-notes-etat.js"></script>
 <script src="js/14-init.js"></script>
+<script>hydrateIcons();</script>
 </body>
 </html>
