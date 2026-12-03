@@ -1,0 +1,25 @@
+# Chiffrage V2
+
+Même outil que `../chiffrage.html` (mêmes règles de calcul, mêmes données, mêmes fichiers CSV), habillé avec la charte graphique Xelians et découpé en fichiers.
+
+Ouvrir `index.html` dans le navigateur (double-clic suffisant). **Tout le dossier doit être partagé**, pas seulement `index.html`.
+
+```
+index.html            page et structure
+css/tokens.css        tokens de la charte (couleurs, Mulish, rayons, ombres) + alias de l'appli
+css/base.css          en-tête, navigation, boutons
+css/suivi.css         onglet Demandes : tableau, filtres, carte de demande
+css/commandes.css     onglet Commandes, bandeau de demande, badges de statut
+css/calculateur.css   calculateur, aperçu du mail, pied de page
+css/charte.css        habillage Xelians (surcharges)
+js/01…14-*.js         code de l'application, dans l'ordre de chargement
+assets/fonts/         Mulish (variable)
+assets/logos/         logo Xelians à déposer (voir le README du dossier)
+```
+
+## À savoir
+- Les scripts sont des scripts classiques (pas de modules ES) : l'ordre `01` → `14` compte, et ça fonctionne en double-clic (`file://`).
+- La charte interdit les émoji : les icônes émoji de la V1 sont remplacées par du texte (« Ouvrir », « Dupliquer », repères « IA » et « Com. »). Aucun jeu d'icônes n'est fourni par la charte.
+- Les couleurs de statut viennent de la palette secondaire ; le texte des badges reste marine pour la lisibilité.
+- Le mail copié dans Outlook garde Arial et fond blanc, avec le bleu de la charte `#1464FF`.
+- Le même lien Jira réglable (Paramétrage) et les mêmes clés `localStorage` que la V1 : les données locales du navigateur sont reprises.

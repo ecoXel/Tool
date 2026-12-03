@@ -1,0 +1,126 @@
+/* ── Vue "Suivi des commandes" (chiffrages transmis à faire évoluer + suivi du temps passé) ── */
+  .commandes-section { margin-bottom: 28px; }
+  .commandes-section-title {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+  }
+  .inline-cell-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 7px;
+    outline: none;
+    width: 64px;
+    transition: border-color 0.15s;
+  }
+  .inline-cell-input.inline-cell-text { width: 110px; }
+  .inline-cell-input:focus { border-color: var(--accent); }
+  .diff-pos { color: var(--success-text); font-weight: 600; }
+  .diff-neg { color: var(--danger-text); font-weight: 600; }
+
+  /* ── Barre de contexte demande (dans la vue calculateur) ── */
+  .demande-context {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    margin-bottom: 16px;
+  }
+  .demande-context-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .demande-context-client { font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .demande-context-req { font-size: 12px; color: var(--text-mid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 400px; }
+  .demande-context-meta { font-family: var(--font-sans); font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+  .jira-link {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .jira-link:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .demande-context-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .demande-context-actions select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    padding: 6px 8px;
+    outline: none;
+  }
+
+  /* ── Bloc "Demande initiale" affiché sous la barre de contexte, dans la vue calculateur ── */
+  .demande-detail-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    margin: -8px 0 16px;
+    font-size: 12px;
+    color: var(--text-mid);
+  }
+  .demande-detail-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  /* white-space en pre-wrap seulement ici (pas sur le bloc parent) : posé plus haut, il aurait
+     aussi rendu visibles les retours à la ligne/indentation du code HTML entre les deux <div>
+     (label et texte), d'où le grand espace vide constaté entre eux. */
+  .demande-detail-text { white-space: pre-wrap; line-height: 1.5; }
+  .notes-internes-block {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    padding: 10px 16px;
+    margin: -8px 0 16px;
+    font-size: 12px;
+  }
+  .notes-internes-block summary { cursor: pointer; margin-bottom: 0; list-style: none; }
+  .notes-internes-block summary::-webkit-details-marker { display: none; }
+  .notes-internes-block summary::before { content: '▸ '; }
+  .notes-internes-block[open] summary::before { content: '▾ '; }
+  .notes-internes-block[open] summary { margin-bottom: 8px; }
+  .notes-internes-hint { text-transform: none; letter-spacing: 0; }
+  .notes-internes-flag { margin-left: 6px; color: var(--accent); }
+  .notes-internes-block textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 8px 10px;
+    outline: none;
+    resize: vertical;
+  }
+  .notes-internes-block textarea:focus { border-color: var(--accent); }
+
+  /* ── Badge coloré pour le statut d'une demande (tableau de suivi) ── */
+  .statut-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .statut-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--status-new)); flex-shrink: 0; }

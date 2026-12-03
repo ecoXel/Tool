@@ -1,0 +1,108 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Titre : look "prompt de terminal", avec curseur clignotant ── */
+  .brand {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .brand-group { display: flex; align-items: center; gap: 8px; }
+  .sync-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 6px;
+    border-radius: 10px; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    cursor: pointer; user-select: none;
+  }
+  .sync-badge.sync-ok { background: rgba(74, 222, 128, 0.15); color: var(--success-text); }
+  .sync-badge.sync-pending { background: color-mix(in srgb, var(--abricot) 25%, white); color: var(--warn-text); }
+  .sync-badge.sync-local { background: rgba(131, 160, 196, 0.12); color: var(--text-dim); }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Sélecteur de type, horizontal ── */
+  .type-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .type-btn {
+    flex: 1 1 140px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 14px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    letter-spacing: 0;
+  }
+  .type-btn:hover { border-color: var(--accent); color: var(--text); }
+  .type-btn.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .hidden { display: none !important; }
+
+  /* ── Nav haut de page (suivi / chiffrage) ── */
+  .top-bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-nav {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-nav.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+
+  .btn-primary {
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); color: var(--bg); }

@@ -1,0 +1,63 @@
+/* Charte graphique Xelians (tokens.json de la charte "Xelians Digital").
+   Une seule police : Mulish. Ambiance claire pour l'outil ; le marine sert aux accents et aux pastilles. */
+
+@font-face { font-family: 'Mulish'; src: url('../assets/fonts/Mulish-Variable.woff2') format('woff2'); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Mulish'; src: url('../assets/fonts/Mulish-Variable-Italic.woff2') format('woff2'); font-weight: 200 1000; font-style: italic; font-display: swap; }
+
+:root {
+  /* ── Marque ── */
+  --cyan: #0EBCFF;
+  --bleu: #1464FF;
+  --bleu-royal: #0835CC;
+  --marine: #241F63;
+  --marine-profond: #181542;
+  --encre: #0F0D2D;
+  --degrade-marque: linear-gradient(90deg, #0EBCFF 0%, #0835CC 100%);
+  --degrade-bouton: linear-gradient(90deg, #0838CD 0%, #0EBBFF 100%);
+
+  /* ── Surfaces et texte (thème clair) ── */
+  --surface: #FFFFFF;
+  --surface-soft: #F7F9FE;
+  --surface-card: #FFFFFF;
+  --line: #D3D2E0;
+  --text: var(--encre);
+  --text-body: var(--marine);
+  --on-brand: #FFFFFF;
+
+  /* ── Palette secondaire (statuts, graphiques) ── */
+  --rouge: #FF4A54;
+  --menthe: #7FEDB3;
+  --turquoise: #68DFE3;
+  --jaune: #FBDD62;
+  --lavande: #9AA0FF;
+  --abricot: #FEAC5B;
+
+  /* ── Typographie, espacements, rayons, ombres ── */
+  --font-sans: "Mulish", "Muli", Arial, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 22px; --space-5: 32px; --space-6: 48px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 21px; --radius-pill: 999px;
+  --shadow-card: 3px 3px 20px rgba(0, 0, 0, 0.25);
+  --shadow-soft: 0 2px 14px rgba(36, 31, 99, 0.08);
+
+  /* ── Alias utilisés par l'application (hérités de la V1) ── */
+  --bg: var(--surface-soft);
+  --border: var(--line);
+  --accent: var(--bleu);              /* le cyan ne sert jamais au texte courant sur blanc (2,2:1) */
+  --accent-dim: var(--bleu-royal);
+  --accent-glow: rgba(20, 100, 255, 0.08);
+  --text-mid: var(--marine);
+  --text-dim: #5E5B86;                /* marine éclairci, 6:1 sur blanc */
+
+  /* Textes d'état : teintes de la palette foncées pour rester lisibles sur blanc (≥ 4,5:1) */
+  --success-text: #0B7A55;
+  --warn-text: #9A5B00;
+  --danger-text: #C8232E;
+
+  /* Statuts : pastille = couleur de la palette, texte du badge = marine */
+  --status-new: var(--bleu);
+  --status-waiting: var(--abricot);
+  --status-progress: var(--lavande);
+  --status-done: var(--menthe);
+  --status-closed: var(--rouge);
+  --status-abandoned: #9B99B8;
+}

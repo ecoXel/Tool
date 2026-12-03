@@ -1,0 +1,91 @@
+/* Habillage Xelians : surcharges par-dessus les feuilles de composants.
+   Charte : Mulish seule, casse de phrase, coins 8 px, pastilles arrondies, pas d'ombre forte, pas d'émoji. */
+
+body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; background: var(--surface); color: var(--text-body); position: relative; }
+/* Grand hexagone de fond (forme signature de la charte), très discret */
+body::before {
+  content: ''; position: fixed; z-index: -1; top: 0; left: 50%; width: min(1100px, 92vw); height: 100vh; transform: translateX(-50%);
+  background: var(--surface-soft); clip-path: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%); pointer-events: none;
+}
+input, select, textarea, button { font-family: var(--font-sans); }
+
+/* ── En-tête : logo + pastille ── */
+.brand-group { gap: 14px; }
+.brand-logo { height: 34px; width: auto; display: block; }
+.brand { font-size: 13px; }
+.xl-etiquette { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 16px; border-radius: var(--radius-pill); background: var(--marine); color: var(--on-brand); font-size: 13px; font-weight: 600; line-height: 1.2; }
+
+/* ── Boutons ── */
+.btn-nav { border-radius: var(--radius-pill); color: var(--marine); font-size: 13px; font-weight: 600; padding: 8px 18px; }
+.btn-nav:hover { border-color: var(--bleu); color: var(--bleu); }
+.btn-nav.active { background: var(--marine); border-color: var(--marine); color: var(--on-brand); }
+.btn-action, .btn-reset { border-radius: var(--radius-sm); color: var(--marine); font-size: 12px; font-weight: 600; padding: 7px 12px; }
+.btn-action:hover, .btn-reset:hover { border-color: var(--bleu); color: var(--bleu); background: var(--accent-glow); }
+.btn-action.active-toggle { background: var(--accent-glow); }
+.btn-primary { background: var(--bleu); border-color: var(--bleu); color: var(--on-brand); border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; padding: 9px 18px; }
+.btn-primary:hover { background: var(--bleu-royal); border-color: var(--bleu-royal); color: var(--on-brand); }
+.type-btn { border-radius: var(--radius-sm); color: var(--marine); }
+.type-btn.active { color: var(--bleu); }
+.btn-icon { width: auto; min-width: 28px; height: 28px; padding: 0 9px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; color: var(--marine); }
+.btn-icon-primary { font-size: 18px; padding: 0 10px; background: var(--bleu); border-color: var(--bleu); color: var(--on-brand); }
+.btn-icon-primary:hover { background: var(--bleu-royal); color: var(--on-brand); }
+.btn-icon-danger:hover { border-color: var(--rouge); color: var(--danger-text); }
+.demande-actions-inner { grid-template-columns: repeat(2, auto); }
+.demande-actions-inner .btn-icon, .demande-actions-row .btn-icon { width: auto; height: 26px; font-size: 11px; }
+.bloc-tool, .bloc-remove { font-family: var(--font-sans); font-size: 12px; font-weight: 600; }
+.bloc-remove:hover { color: var(--danger-text); }
+.btn-top { color: var(--bleu); border-color: var(--bleu); box-shadow: var(--shadow-soft); }
+
+/* ── Cartes, panneaux, champs ── */
+.main-panel, .param-section, .demande-card, .suivi-toolbar, .new-demande-form, .file-status-bar,
+.demande-detail-block, .notes-internes-block, .demande-context, .reimport-panel, footer.rappel-footer details { border-radius: var(--radius-sm); }
+.main-panel, .param-section, .demande-card { box-shadow: var(--shadow-soft); }
+.demande-card { border-color: var(--line); border-top: 4px solid var(--cyan); }
+.bloc { border-radius: var(--radius-sm); }
+input[type="text"], input[type="number"], select, textarea, .richtext-input, .qty-input, .search-input, .card-statut,
+.inline-cell-input, .statut-filter-toggle, .tbl-value, .rt-btn { border-radius: var(--radius-sm); }
+input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0 0 0 3px rgba(20, 100, 255, 0.15); }
+.tbl-value, input[type="number"].tbl-input-root, .qty-input { background: var(--surface); }
+.tbl-input-root.is-forced { border-color: var(--abricot); color: var(--marine); background: color-mix(in srgb, var(--abricot) 16%, white); }
+.reset-calc { color: var(--bleu); font-weight: 700; }
+.statut-filter-menu, .toast { border-radius: var(--radius-sm); }
+
+/* ── Titres et libellés : casse de phrase, gras, sans mono ── */
+.right-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.param-title, .commandes-section-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.param-help { font-size: 13px; }
+.bloc-label, .card-label, .total-row-label, .col-head, .demandes-table th, .demandes-table tfoot .foot-label { font-weight: 700; color: var(--text-dim); font-size: 11px; }
+.col-head { color: var(--marine); font-size: 12px; }
+.total-label { font-size: 13px; font-weight: 700; color: var(--marine); }
+.total-value { font-weight: 800; font-size: 26px; background: var(--degrade-marque); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card-client { font-size: 18px; font-weight: 800; color: var(--bleu); }
+.type-badge, .jira-link, .demande-context-client { font-weight: 700; }
+.demandes-table tfoot .foot-label { font-size: 11px; }
+
+/* ── Statuts : pastille de la palette + texte marine, fond teinté ── */
+.statut-badge { color: var(--marine); font-family: var(--font-sans); font-size: 11px; font-weight: 700; border-radius: var(--radius-pill); padding: 4px 11px; background: color-mix(in srgb, var(--dot) 18%, white); }
+.statut-badge.s-new { --dot: var(--status-new); }
+.statut-badge.s-waiting { --dot: var(--status-waiting); }
+.statut-badge.s-progress { --dot: var(--status-progress); }
+.statut-badge.s-done { --dot: var(--status-done); }
+.statut-badge.s-closed { --dot: var(--status-closed); }
+.statut-badge.s-abandoned { --dot: var(--status-abandoned); }
+
+/* ── Repères « IA » et « Com. » (remplacent les émoji) ── */
+.ia-flag, .comment-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--accent-glow); color: var(--bleu); font-size: 10px; font-weight: 700; cursor: help; opacity: 1; }
+.comment-flag { background: color-mix(in srgb, var(--marine) 8%, white); color: var(--marine); }
+.sync-badge.sync-ok { background: color-mix(in srgb, var(--menthe) 30%, white); color: var(--success-text); }
+.sync-badge.sync-pending { background: color-mix(in srgb, var(--abricot) 28%, white); color: var(--warn-text); }
+
+/* ── Tableaux ── */
+.demandes-table { border-radius: var(--radius-sm); }
+.demandes-table th { background: var(--surface-soft); }
+.demandes-table tfoot td { background: var(--surface-soft); }
+.diff-pos { color: var(--success-text); }
+.diff-neg { color: var(--danger-text); }
+
+/* ── Aperçu du mail : reste en Arial blanc (collé tel quel dans Outlook) ── */
+#mail-render { border-radius: var(--radius-sm); }
+
+/* ── Largeur : les actions en toutes lettres (Ouvrir, Dupliquer…) demandent un peu plus de place qu'en V1 ── */
+.container, footer.rappel-footer { max-width: 1120px; }
