@@ -1129,6 +1129,11 @@
       </div>
 
     </div>
+    <div class="param-section">
+      <div class="param-title">Jira</div>
+      <p class="param-help">URL de base des tickets : le numéro saisi dans une demande (ex. <code>INTE-4715</code>) lui est ajouté pour fabriquer le lien. Ce réglage est mémorisé sur ce poste.</p>
+      <input type="text" id="param-jira-url" class="search-input" style="width:100%" onchange="onJiraBaseUrlChange(this)">
+    </div>
   </div>
 
   <div id="view-chiffrage" class="hidden">
@@ -1345,9 +1350,21 @@
   }
   // ── Lien vers un ticket Jira : on ne stocke que le numéro (ex: INTE-4715),
   // le lien complet est reconstruit à l'affichage à partir de l'URL de base de l'instance.
-  const JIRA_BASE_URL = 'https://xelians-xd.atlassian.net/browse/';
+  // L'URL de base est un paramètre (onglet Paramétrage), mémorisé sur le poste ; valeur par défaut ci-dessous.
+  const JIRA_BASE_URL_DEFAULT = 'https://xelians-xd.atlassian.net/browse/';
+  const JIRA_URL_LS_KEY = 'chiffrage-jira-base-url';
+  function getJiraBaseUrl() {
+    try { return localStorage.getItem(JIRA_URL_LS_KEY) || JIRA_BASE_URL_DEFAULT; } catch (e) { return JIRA_BASE_URL_DEFAULT; }
+  }
+  function onJiraBaseUrlChange(input) {
+    let v = input.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) { showToast('L’URL Jira doit commencer par http:// ou https://', 'warn'); v = ''; }
+    if (v && !v.endsWith('/')) v += '/';
+    try { if (v) localStorage.setItem(JIRA_URL_LS_KEY, v); else localStorage.removeItem(JIRA_URL_LS_KEY); } catch (e) {}
+    input.value = getJiraBaseUrl();
+  }
   function jiraUrl(ticket) {
-    return JIRA_BASE_URL + encodeURIComponent(ticket);
+    return getJiraBaseUrl() + encodeURIComponent(ticket);
   }
   function jiraLink(ticket) {
     if (!ticket) return '';
@@ -3101,6 +3118,7 @@
     });
     if (view === 'suivi') renderDemandesTable();
     if (view === 'commandes') renderCommandesView();
+    if (view === 'param') { const j = document.getElementById('param-jira-url'); if (j) j.value = getJiraBaseUrl(); }
   }
 
   // ── Rendu de la liste ──
