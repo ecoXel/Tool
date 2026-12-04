@@ -149,3 +149,17 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 /* Numéro de version, discret. */
 .app-version { display: block; text-align: right; padding: 0 12px 8px; font-size: 10px; color: var(--text-dim); white-space: nowrap; }
 :root[data-theme="dark"] .demande-card { border-top-color: #2A55C0; }
+
+/* ── Petits écrans : un 15 pouces avec mise à l'échelle Windows ou zoom du navigateur
+   ne laisse qu'environ 1000 px de large. ── */
+@media (max-width: 1200px) {
+  body { padding: 16px 12px 40px; }
+  .top-bar { margin-bottom: 14px; gap: 10px; }
+  .top-bar-actions { gap: 6px; }
+  .btn-nav { padding: 6px 11px; gap: 5px; }
+  .demandes-table th, .demandes-table td { padding-left: 6px; padding-right: 6px; }
+  .demandes-table .lbl-action { display: none; }
+}
+@media (max-width: 960px) {
+  .btn-nav .ic { display: none; }
+}

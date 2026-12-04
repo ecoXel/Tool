@@ -1,14 +1,14 @@
 # Agent Copilot « Pré-chiffrage »
 
 L'agent lit une demande commerciale (mail, pièces jointes) et répond par un **bloc JSON**.
-Tu importes ce JSON dans `chiffrage.html`, qui calcule le reste avec ses règles habituelles.
+Tu importes ce JSON dans `index.html`, qui calcule le reste avec ses règles habituelles.
 
 ```
 Mail du commercial ──► Agent Copilot ──► JSON
                                           │  copier-coller  (bouton 🤖 du Suivi)
                                           │  ou fichier .json
                                           ▼
-                                   chiffrage.html ──► CSV
+                                   index.html ──► CSV
 ```
 
 L'agent **n'écrit rien nulle part** : il propose, tu importes et tu relis.
@@ -118,7 +118,7 @@ Ce que l'outil en fait :
 - Gestion de projet, spécification, recette, MEP, documentation, VSR, totaux et mail : calculés
   par l'outil selon ses règles.
 
-## 4. Côté chiffrage.html
+## 4. Côté index.html
 
 **Importer** : vue Suivi → bouton **🤖** (à gauche du « + ») :
 - coller la réponse de Copilot telle quelle : le texte autour et les ```json sont ignorés, et
@@ -145,5 +145,5 @@ au survol. Comme pour une saisie à la main, elles sont en local jusqu'à « Enr
 automatiquement dans le dossier partagé) est proposé à l'import au démarrage. Bouton
 « 🤖 N chiffrages en attente d'import » ; les fichiers sont supprimés une fois importés.
 
-Limite connue : **tout le monde doit utiliser la nouvelle version de `chiffrage.html`**, sinon une
+Limite connue : **tout le monde doit utiliser la nouvelle version de `index.html`**, sinon une
 ancienne version enregistrerait le CSV sans les colonnes `ia_source` / `ia_justification`.
