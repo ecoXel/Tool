@@ -40,11 +40,10 @@
   }
   // ── Lien vers un ticket Jira : on ne stocke que le numéro (ex: INTE-4715),
   // le lien complet est reconstruit à l'affichage à partir de l'URL de base de l'instance.
-  // L'URL de base est un paramètre (onglet Paramétrage), mémorisé sur le poste ; valeur par défaut ci-dessous.
-  const JIRA_BASE_URL_DEFAULT = 'https://xelians-xd.atlassian.net/browse/';
+  // L'URL de base est un paramètre (onglet Paramétrage), mémorisé sur le poste ; vide par défaut (dépôt public).
   const JIRA_URL_LS_KEY = 'chiffrage-jira-base-url';
   function getJiraBaseUrl() {
-    try { return localStorage.getItem(JIRA_URL_LS_KEY) || JIRA_BASE_URL_DEFAULT; } catch (e) { return JIRA_BASE_URL_DEFAULT; }
+    try { return localStorage.getItem(JIRA_URL_LS_KEY) || ''; } catch (e) { return ''; }
   }
   function onJiraBaseUrlChange(input) {
     let v = input.value.trim();
@@ -58,6 +57,8 @@
   }
   function jiraLink(ticket) {
     if (!ticket) return '';
+    // Sans adresse paramétrée, un lien mènerait nulle part : on affiche le numéro seul.
+    if (!getJiraBaseUrl()) return `<span title="Renseigne l’URL Jira dans Paramétrage pour obtenir le lien">${escapeHtml(ticket)}</span>`;
     return `<a href="${escapeHtml(jiraUrl(ticket))}" target="_blank" rel="noopener" class="jira-link">${escapeHtml(ticket)}</a>`;
   }
   function updateSyncBadge() {

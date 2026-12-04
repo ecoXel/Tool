@@ -26,4 +26,4 @@ assets/logos/         logo Xelians à déposer (voir le README du dossier)
 - **Thème sombre** : bouton lune / soleil en haut à droite, choix mémorisé sur le poste (par défaut, celui du système). Logos dans `assets/logos/` (couleur en clair, blanc en sombre).
 - Les couleurs de statut viennent de la palette secondaire ; le texte des badges reste marine pour la lisibilité.
 - Le mail copié dans Outlook garde Arial et fond blanc, avec le bleu de la charte `#1464FF`.
-- Le même lien Jira réglable (Paramétrage) et les mêmes clés `localStorage` que la V1 : les données locales du navigateur sont reprises.
+- Le même lien Jira réglable (Paramétrage, vide par défaut) et les mêmes clés `localStorage` que la V1 : les données locales du navigateur sont reprises.

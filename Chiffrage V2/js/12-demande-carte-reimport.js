@@ -34,8 +34,9 @@
     document.getElementById('dc-date-creation').textContent = formatDateOnlyFr(d.date_creation) || '';
     document.getElementById('dc-date-maj').textContent = formatDateFr(d.date_maj) || '';
     const link = document.getElementById('dc-jira-link');
-    link.classList.toggle('hidden', !d.jira);
-    if (d.jira) link.href = jiraUrl(d.jira);
+    const avecLien = !!d.jira && !!getJiraBaseUrl();
+    link.classList.toggle('hidden', !avecLien);
+    if (avecLien) link.href = jiraUrl(d.jira);
   }
   // La description s'agrandit avec son contenu (pas d'ascenseur dans un si petit champ).
   function autoGrow(el) {
