@@ -1132,7 +1132,7 @@
     <div class="param-section">
       <div class="param-title">Jira</div>
       <p class="param-help">URL de base des tickets : le numéro saisi dans une demande (ex. <code>INTE-4715</code>) lui est ajouté pour fabriquer le lien. Ce réglage est mémorisé sur ce poste.</p>
-      <input type="text" id="param-jira-url" class="search-input" style="width:100%" onchange="onJiraBaseUrlChange(this)">
+      <input type="text" id="param-jira-url" class="search-input" placeholder="https://votre-instance.atlassian.net/browse/" style="width:100%" onchange="onJiraBaseUrlChange(this)">
     </div>
   </div>
 
@@ -1350,11 +1350,10 @@
   }
   // ── Lien vers un ticket Jira : on ne stocke que le numéro (ex: INTE-4715),
   // le lien complet est reconstruit à l'affichage à partir de l'URL de base de l'instance.
-  // L'URL de base est un paramètre (onglet Paramétrage), mémorisé sur le poste ; valeur par défaut ci-dessous.
-  const JIRA_BASE_URL_DEFAULT = 'https://xelians-xd.atlassian.net/browse/';
+  // L'URL de base est un paramètre (onglet Paramétrage), mémorisé sur le poste ; vide par défaut (dépôt public).
   const JIRA_URL_LS_KEY = 'chiffrage-jira-base-url';
   function getJiraBaseUrl() {
-    try { return localStorage.getItem(JIRA_URL_LS_KEY) || JIRA_BASE_URL_DEFAULT; } catch (e) { return JIRA_BASE_URL_DEFAULT; }
+    try { return localStorage.getItem(JIRA_URL_LS_KEY) || ''; } catch (e) { return ''; }
   }
   function onJiraBaseUrlChange(input) {
     let v = input.value.trim();
@@ -1368,6 +1367,8 @@
   }
   function jiraLink(ticket) {
     if (!ticket) return '';
+    // Sans adresse paramétrée, un lien mènerait nulle part : on affiche le numéro seul.
+    if (!getJiraBaseUrl()) return `<span title="Renseigne l’URL Jira dans Paramétrage pour obtenir le lien">${escapeHtml(ticket)}</span>`;
     return `<a href="${escapeHtml(jiraUrl(ticket))}" target="_blank" rel="noopener" class="jira-link">${escapeHtml(ticket)}</a>`;
   }
   function updateSyncBadge() {
@@ -3987,8 +3988,9 @@
     document.getElementById('dc-date-creation').textContent = formatDateOnlyFr(d.date_creation) || '';
     document.getElementById('dc-date-maj').textContent = formatDateFr(d.date_maj) || '';
     const link = document.getElementById('dc-jira-link');
-    link.classList.toggle('hidden', !d.jira);
-    if (d.jira) link.href = jiraUrl(d.jira);
+    const avecLien = !!d.jira && !!getJiraBaseUrl();
+    link.classList.toggle('hidden', !avecLien);
+    if (avecLien) link.href = jiraUrl(d.jira);
   }
   // La description s'agrandit avec son contenu (pas d'ascenseur dans un si petit champ).
   function autoGrow(el) {
@@ -4571,5 +4573,6 @@
     }
   });
 </script>
+<div style="text-align:center;font-size:10px;opacity:.6;padding:8px" title="Version de l’outil">v1.1.2612040947</div>
 </body>
 </html>

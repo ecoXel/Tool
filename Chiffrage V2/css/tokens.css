@@ -66,28 +66,28 @@
   --status-abandoned: #9B99B8;
 }
 
-/* ── Thème sombre : marine de la charte, assombri et désaturé (encre #0F0D2D en fond, marine profond
-   #181542 en panneaux) pour rester sobre. Le marine #241F63 porte les éléments actifs, le cyan ne sert
-   qu'aux accents. Bords et textes d'état : dérivés du marine et de la palette, hors charte stricte. */
+/* ── Thème sombre : fond bleu très sombre, le bleu Xelians réservé aux éléments actifs et aux actions.
+   Dérivé de la charte (voir Ref_Coding/charte), choisi pour rester reposant à l'écran. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0F0D2D;
-  --surface: #181542;
-  --surface-soft: #131137;
-  --line: #2C2A5C;
-  --field-bg: #0F0D2D;
-  --text: #F4F4FA;
-  --text-body: #E6E5F2;
-  --text-mid: #D9D8EA;
-  --text-dim: #9E9CC4;
-  --accent: var(--cyan);
-  --accent-dim: #5CD3FF;
-  --accent-glow: rgba(14, 188, 255, 0.10);
-  --nav-active-bg: var(--marine);
-  --etiquette-bg: var(--marine);
+  --page: #0A0F1F;
+  --surface: #111830;
+  --surface-card: #111830;
+  --surface-soft: #0E1428;
+  --line: #222C4A;
+  --field-bg: #0A0F1F;
+  --text: #E8ECF6;
+  --text-body: #D5DBEA;
+  --text-mid: #C0C8DD;
+  --text-dim: #8D97B3;
+  --accent: #6E9BFF;
+  --accent-dim: #9AB9FF;
+  --accent-glow: rgba(110, 155, 255, 0.10);
+  --nav-active-bg: #16306E;
+  --etiquette-bg: #16306E;
   --success-text: #7FEDB3;
   --warn-text: #FEAC5B;
   --danger-text: #FF8A91;
   --status-abandoned: #6F6D9C;
-  --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.45);
+  --shadow-soft: none;
 }

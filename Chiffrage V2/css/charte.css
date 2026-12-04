@@ -130,15 +130,22 @@ input:focus, select:focus, textarea:focus, .richtext-input:focus { box-shadow: 0
 
 /* ── Ajustements du thème sombre ── */
 :root[data-theme="dark"] .demandes-table th, :root[data-theme="dark"] .demandes-table tfoot td { background: var(--surface-soft); }
-:root[data-theme="dark"] .total-value { background: linear-gradient(90deg, #5CD3FF 0%, #9AA0FF 100%); -webkit-background-clip: text; background-clip: text; }
+:root[data-theme="dark"] .total-value { background: linear-gradient(90deg, #9AB9FF 0%, #6E9BFF 100%); -webkit-background-clip: text; background-clip: text; }
 :root[data-theme="dark"] .jira-link { background: transparent; }
-:root[data-theme="dark"] body::before { background: #131137; }
-
-/* Thème sombre : éléments actifs et actions principales en marine (plus de bleu vif) */
-:root[data-theme="dark"] .btn-nav.active { border-color: #4A4590; }
+/* Sobriété : ni hexagone de fond, ni curseur clignotant, icônes d'une seule couleur. */
+:root[data-theme="dark"] body::before, :root[data-theme="dark"] .brand-cursor { display: none; }
+:root[data-theme="dark"] .ic .a { --icon-accent: currentColor; }
+:root[data-theme="dark"] .btn-nav.active { background: var(--nav-active-bg); border-color: #2A55C0; }
+:root[data-theme="dark"] .xl-etiquette { border: 1px solid #2A55C0; }
 :root[data-theme="dark"] .btn-primary,
-:root[data-theme="dark"] .btn-icon-primary { background: var(--marine); border-color: #4A4590; color: #fff; }
+:root[data-theme="dark"] .btn-icon-primary { background: #1D4FD0; border-color: #1D4FD0; color: #fff; }
 :root[data-theme="dark"] .btn-primary:hover,
-:root[data-theme="dark"] .btn-icon-primary:hover { background: #302B6C; border-color: var(--cyan); color: #fff; }
-:root[data-theme="dark"] .xl-etiquette { border: 1px solid #4A4590; }
+:root[data-theme="dark"] .btn-icon-primary:hover { background: #2A62E8; border-color: #6E9BFF; color: #fff; }
 :root[data-theme="dark"] .btn-action:hover, :root[data-theme="dark"] .btn-nav:hover { background: rgba(255,255,255,.04); }
+/* Ces deux fonds sont mélangés avec du blanc en clair : illisibles tels quels en sombre. */
+:root[data-theme="dark"] .sync-badge.sync-pending { background: color-mix(in srgb, var(--abricot) 18%, var(--page)); }
+:root[data-theme="dark"] .btn-icon-danger:hover { background: color-mix(in srgb, var(--rouge) 18%, var(--page)); }
+
+/* Numéro de version, discret. */
+.app-version { display: block; text-align: right; padding: 0 12px 8px; font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+:root[data-theme="dark"] .demande-card { border-top-color: #2A55C0; }
